@@ -1,0 +1,28 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container mt-4">
+    <h3>Tambah Item</h3>
+    <form action="{{ route('items.store') }}" method="POST">
+        @csrf
+        <div class="mb-3">
+            <label>Nama Item</label>
+            <input type="text" name="nama_item" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>UOM</label>
+            <input type="text" name="uom" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Harga Beli</label>
+            <input type="number" name="harga_beli" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Harga Jual</label>
+            <input type="number" name="harga_jual" class="form-control" required>
+        </div>
+        <button class="btn btn-success">Simpan</button>
+        <a href="{{ route('items.index') }}" class="btn btn-secondary">Kembali</a>
+    </form>
+</div>
+@endsection
